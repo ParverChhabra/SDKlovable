@@ -1,0 +1,145 @@
+# HostFulfillmentService
+
+A list of all methods in the `HostFulfillmentService` service. Click on the method name to view detailed information about that method.
+
+| Methods                                                                                               | Description |
+| :---------------------------------------------------------------------------------------------------- | :---------- |
+| [eventHostFulfillmentControllerCreate](#eventhostfulfillmentcontrollercreate)                         |             |
+| [eventHostFulfillmentControllerGet](#eventhostfulfillmentcontrollerget)                               |             |
+| [eventHostFulfillmentControllerUpdate](#eventhostfulfillmentcontrollerupdate)                         |             |
+| [eventHostFulfillmentControllerUpdatePhotoFolders](#eventhostfulfillmentcontrollerupdatephotofolders) |             |
+
+## eventHostFulfillmentControllerCreate
+
+- HTTP Method: `POST`
+- Endpoint: `/v2/host-fulfillment`
+
+**Parameters**
+
+| Name | Type                                                                                | Required | Description       |
+| :--- | :---------------------------------------------------------------------------------- | :------- | :---------------- |
+| body | [CreateEventHostFulfillmentRequest](../models/CreateEventHostFulfillmentRequest.md) | ✅       | The request body. |
+
+**Example Usage Code Snippet**
+
+```typescript
+import { CreateEventHostFulfillmentRequest, Sdk } from 'sdk';
+
+(async () => {
+  const sdk = new Sdk({
+    token: 'YOUR_TOKEN',
+  });
+
+  const createEventHostFulfillmentRequest: CreateEventHostFulfillmentRequest = {
+    eventNotes: 'eventNotes',
+    aboutActivityScriptUrl: 'aboutActivityScriptUrl',
+    settingUpActivityScriptUrl: 'settingUpActivityScriptUrl',
+    instructionalVideoUrl: 'instructionalVideoUrl',
+    photosUploadFolderUrl: 'photosUploadFolderUrl',
+    photosViewFolderUrl: 'photosViewFolderUrl',
+  };
+
+  const { data } = await sdk.hostFulfillment.eventHostFulfillmentControllerCreate(createEventHostFulfillmentRequest);
+
+  console.log(data);
+})();
+```
+
+## eventHostFulfillmentControllerGet
+
+- HTTP Method: `GET`
+- Endpoint: `/v2/host-fulfillment/{id}`
+
+**Parameters**
+
+| Name | Type   | Required | Description |
+| :--- | :----- | :------- | :---------- |
+| id   | string | ✅       |             |
+
+**Example Usage Code Snippet**
+
+```typescript
+import { Sdk } from 'sdk';
+
+(async () => {
+  const sdk = new Sdk({
+    token: 'YOUR_TOKEN',
+  });
+
+  const { data } = await sdk.hostFulfillment.eventHostFulfillmentControllerGet('id');
+
+  console.log(data);
+})();
+```
+
+## eventHostFulfillmentControllerUpdate
+
+- HTTP Method: `PUT`
+- Endpoint: `/v2/host-fulfillment/{id}`
+
+**Parameters**
+
+| Name | Type                                                                                | Required | Description       |
+| :--- | :---------------------------------------------------------------------------------- | :------- | :---------------- |
+| body | [UpdateEventHostFulfillmentRequest](../models/UpdateEventHostFulfillmentRequest.md) | ✅       | The request body. |
+
+**Example Usage Code Snippet**
+
+```typescript
+import { Sdk, UpdateEventHostFulfillmentRequest } from 'sdk';
+
+(async () => {
+  const sdk = new Sdk({
+    token: 'YOUR_TOKEN',
+  });
+
+  const updateEventHostFulfillmentRequest: UpdateEventHostFulfillmentRequest = {
+    eventNotes: 'eventNotes',
+    aboutActivityScriptUrl: 'aboutActivityScriptUrl',
+    settingUpActivityScriptUrl: 'settingUpActivityScriptUrl',
+    instructionalVideoUrl: 'instructionalVideoUrl',
+    photosUploadFolderUrl: 'photosUploadFolderUrl',
+    photosViewFolderUrl: 'photosViewFolderUrl',
+  };
+
+  const { data } = await sdk.hostFulfillment.eventHostFulfillmentControllerUpdate(updateEventHostFulfillmentRequest);
+
+  console.log(data);
+})();
+```
+
+## eventHostFulfillmentControllerUpdatePhotoFolders
+
+- HTTP Method: `PATCH`
+- Endpoint: `/v2/host-fulfillment/update-photo-folders`
+
+**Parameters**
+
+| Name | Type                                                                                | Required | Description       |
+| :--- | :---------------------------------------------------------------------------------- | :------- | :---------------- |
+| body | [UpsertEventHostFulfillmentRequest](../models/UpsertEventHostFulfillmentRequest.md) | ✅       | The request body. |
+
+**Example Usage Code Snippet**
+
+```typescript
+import { Sdk, UpsertEventHostFulfillmentRequest } from 'sdk';
+
+(async () => {
+  const sdk = new Sdk({
+    token: 'YOUR_TOKEN',
+  });
+
+  const upsertEventHostFulfillmentRequest: UpsertEventHostFulfillmentRequest = {
+    photosUploadFolderUrl: 'photosUploadFolderUrl',
+    photosViewFolderUrl: 'photosViewFolderUrl',
+  };
+
+  const { data } = await sdk.hostFulfillment.eventHostFulfillmentControllerUpdatePhotoFolders(
+    upsertEventHostFulfillmentRequest,
+  );
+
+  console.log(data);
+})();
+```
+
+<!-- This file was generated by liblab | https://liblab.com/ -->
